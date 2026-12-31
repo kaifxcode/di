@@ -49,8 +49,8 @@ stack();
 const w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('transform',`rotate(${i*360/n+k*17})`);
 w.innerHTML=`<path style="animation-delay:${k*.25+i*.04}s" d="M0 0C${-r*.5} ${-r*.3} ${-r*.35} ${-r*.85} 0 ${-r}C${r*.35} ${-r*.85} ${r*.5} ${-r*.3} 0 0Z" fill="${col}" stroke="#fff6ec" stroke-width=".8"/>`;
 $('bloom').append(w)}});
-[['★','You always listen to me'],['♥','Your smile fixes my mood'],['✿','You keep my secrets'],['☀','Home feels happy with you']].forEach(([a,b])=>{const k=document.createElement('button');k.className='flip';k.innerHTML=`<span><em>${a}</em><em>${b}</em></span>`;k.onclick=()=>k.classList.toggle('on');document.querySelector('.flips').append(k)});
-const msg='Dear sister,\nThis year was brighter because you were in it. Thank you for every talk, every laugh and every time you stood by me.\n\nMay 2027 give you all the happiness you give me.\n\nWith all my love ♥';
+[['★','You always listen to me'],['♥','Your smile fixes my mood'],['✿','You keep my secrets'],['☀','Everything feels happy with you']].forEach(([a,b])=>{const k=document.createElement('button');k.className='flip';k.innerHTML=`<span><em>${a}</em><em>${b}</em></span>`;k.onclick=()=>k.classList.toggle('on');document.querySelector('.flips').append(k)});
+const msg='Dear sister,\nThis year was brighter because you were in it. Thank you for every talk, every laugh and every time you stood by me.\n\nMay 2027 give you all the happiness you give me.\n\nI love you so so soooo muchh diduuu ❤️ 🫂';
 let typed=false;
 function type(){if(typed)return;typed=true;let i=0;if(calm)return $('letter').textContent=msg;const t=setInterval(()=>{$('letter').textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(t)},35)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.contains($('letter')))type()}}),{threshold:.15});
