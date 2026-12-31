@@ -1,0 +1,62 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--night:#17103a;--rose:#ff8fab;--gold:#ffd27a;--cream:#fff6ec;--ink:#3a1d45}
+*{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(#17103a,#4b1d5e 45%,#8a2f63 75%,#17103a);color:var(--cream);font:500 1.25rem/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+h1,h2{font-family:"Dancing Script",cursive;text-align:center;line-height:1.1;margin:0}
+h1{font-size:clamp(3.4rem,17vw,7rem);background:linear-gradient(90deg,var(--gold),var(--rose),var(--cream),var(--gold));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:.1em 0}
+h2{font-size:2.6rem;color:var(--gold);margin-bottom:24px}
+@keyframes shine{to{background-position:300%}}
+section{max-width:620px;margin:auto;padding:56px 20px;position:relative}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.r{opacity:0;transform:translateY(40px) scale(.95);transition:.9s cubic-bezier(.2,.8,.2,1)}.r.in{opacity:1;transform:none}
+#cover{position:fixed;inset:0;z-index:9;background:radial-gradient(#5b2470,#17103a 75%);display:grid;place-content:center;text-align:center;transition:opacity .8s .9s,visibility 0s 1.7s}
+#cover.open{opacity:0;visibility:hidden}
+#env{width:min(78vw,320px);aspect-ratio:3/2;position:relative;margin:30px auto;border:0;padding:0;background:var(--rose);border-radius:10px;box-shadow:0 0 60px #ff8fab88;animation:bob 2.6s ease-in-out infinite;cursor:pointer;perspective:600px}
+#env i{position:absolute;inset:0 0 40%;background:#e96f92;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.8s}
+#env b{position:absolute;left:calc(50% - 30px);top:42%;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--ink);font:2rem/60px serif;transition:.4s}
+.open #env i{transform:rotateX(180deg)}.open #env b{transform:scale(2.5);opacity:0}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.btn{display:inline-block;border:0;border-radius:40px;padding:14px 30px;font:700 1.2rem "Cormorant Garamond",serif;background:linear-gradient(90deg,var(--gold),var(--rose));color:var(--ink);box-shadow:0 8px 24px #0006;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.93)}
+.center{text-align:center}
+input{position:absolute;opacity:0;width:1px}label:focus-within{outline:3px solid var(--cream)}
+#deck{position:relative;height:min(120vw,500px);max-width:330px;margin:0 auto 20px}
+.card{position:absolute;inset:0;margin:0;background:var(--cream);color:var(--ink);padding:14px;border-radius:8px;box-shadow:0 16px 36px #0007;display:flex;flex-direction:column;touch-action:pan-y;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
+.pic{flex:1;min-height:0;border-radius:4px;background:linear-gradient(145deg,var(--gold),var(--rose),#a78bfa);background-size:200% 200%;animation:shine 6s linear infinite alternate;display:grid;place-items:center;font:2rem "Dancing Script",cursive}
+.card img{flex:1;min-height:0;width:100%;object-fit:cover;pointer-events:none}
+figcaption{font:700 1.5rem "Dancing Script",cursive;text-align:center;padding-top:10px}
+.line{border-left:3px dotted var(--gold);margin-left:8px;padding-left:24px}
+.line div{position:relative;margin-bottom:34px}
+.line div::before{content:"✿";position:absolute;left:-36px;color:var(--rose);font-size:1.5rem;background:#4b1d5e;border-radius:50%;line-height:1}
+.line strong{display:block;color:var(--gold);font-size:1.5rem}
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{border:0;background:none;padding:0;height:170px;perspective:700px;cursor:pointer;color:var(--ink);font:700 1.2rem "Cormorant Garamond",serif}
+.flip span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:.7s}
+.flip em{position:absolute;inset:0;display:grid;place-items:center;padding:12px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cream)}
+.flip em:first-child{background:linear-gradient(145deg,var(--rose),var(--gold));font-size:2.6rem}
+.flip em:last-child{transform:rotateY(180deg)}.flip.on span{transform:rotateY(180deg)}
+.letter{background:var(--cream);color:var(--ink);padding:30px 24px;border-radius:12px;font:700 1.45rem/1.7 "Dancing Script",cursive;box-shadow:0 0 50px #ffd27a55;min-height:300px;white-space:pre-line}
+#bloom{display:block;width:min(70vw,280px);margin:0 auto 12px;filter:drop-shadow(0 0 24px #ff8fabaa);animation:bob 6s ease-in-out infinite}
+#bloom path{fill-opacity:.92;transform:scale(0);animation:open 1.6s cubic-bezier(.2,.8,.2,1.1) forwards}
+@keyframes open{to{transform:scale(1)}}
+#count{display:inline-block;min-width:80px}
+.card{user-select:none;-webkit-user-select:none;will-change:transform}
+img{display:block}
+.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pic{overflow:hidden;position:relative}.pic.has img{position:absolute;inset:0;animation:zoom 9s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.09)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}#bloom path{transform:none}}
+.lock #bloom path{animation-play-state:paused}
+
+#pop{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;background:#17103acc;text-align:center}
+#pop[hidden]{display:none}
+.box{background:linear-gradient(160deg,#5b2470,#8a2f63);border:2px solid var(--gold);border-radius:28px;padding:30px 22px;box-shadow:0 0 70px #ff8fab88;animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+#play{animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.09)}}
+#bloom{animation:rangoli 30s linear infinite}
+.lock #bloom{animation-play-state:paused}
+@keyframes rangoli{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#bloom{animation:none}}
+#deck{isolation:isolate}

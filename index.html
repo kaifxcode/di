@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our year, my sister</title>
+<link rel="icon" type="image/svg+xml" href="flower.svg">
+<meta name="claude:search" content="An animated phone-friendly gift album about a year with a sister. Open the envelope, swipe through photos, flip cards, read a letter and set off fireworks. Night sky with gold and rose.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body class="lock">
+<canvas id="sky"></canvas>
+<div id="cover"><h2>A surprise for you</h2><button id="env" aria-label="Open your gift"><i></i><b>✿</b></button><p>Tap the envelope, my sister</p></div>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="wait" hidden><div class="box"><h2 id="wait">Wait wait wait, Didi!</h2><p>Turn your volume up first.</p><button class="btn" id="play">Just tap it na</button></div></div>
+<audio id="song" src="https://audio.jukehost.co.uk/01a08e6e-9366-7366-9f65-5ba527637675" loop preload="auto"></audio>
+<main>
+<section class="hero"><svg id="bloom" viewBox="-100 -100 200 200" aria-hidden="true"></svg><h1>My beautiful sister</h1><p>One whole year of laughs, little fights and so much love.</p><p>Scroll to relive it ↓</p></section>
+<section class="r"><h2>It's a Wrapp Diduu</h2><div id="deck"></div><p class="center"><button class="btn" id="prev" aria-label="Previous photo">‹</button> <span id="count"></span> <button class="btn" id="next" aria-label="Next photo">›</button></p><p class="center">Swipe left or right</p></section>
+<section><h2>How our year went</h2><div class="line">
+<div class="r"><strong>The beginning</strong>A new year, and you by my side from day one.</div>
+<div class="r"><strong>The silly days</strong>Jokes nobody else would understand.</div>
+<div class="r"><strong>The hard days</strong>You made them feel lighter.</div>
+<div class="r"><strong>The celebrations</strong>Sweets, photos and too much laughing.</div>
+<div class="r"><strong>Tonight</strong>Grateful for every bit of it.</div></div></section>
+<section class="r"><h2>Why you’re special</h2><div class="flips"></div></section>
+<section class="r"><h2>A letter for you</h2><div class="letter" id="letter"></div></section>
+<section class="r center"><h2>Happy New Year 2027</h2><button class="btn" id="boom">Light the fireworks</button></section>
+</main>
+<script src="script.js"></script></body></html>
