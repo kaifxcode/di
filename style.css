@@ -59,4 +59,9 @@ img{display:block}
 .lock #bloom{animation-play-state:paused}
 @keyframes rangoli{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#bloom{animation:none}}
+
+/* lighter for phones */
 #deck{isolation:isolate}
+.card{will-change:auto;box-shadow:0 6px 14px #0006;transition:transform .3s ease-out}
+.pic,.pic.has img{animation:none}
+#bloom{filter:none;will-change:transform}
